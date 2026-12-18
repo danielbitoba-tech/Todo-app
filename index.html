@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My To-Do App - Daniel Bitoba</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#0a66c2;padding:20px;margin:0}
+.box{background:white;max-width:500px;margin:auto;padding:30px;border-radius:15px;text-align:center}
+h1{color:#0a66c2}
+input{padding:12px;width:65%;border:2px solid #0a66c2;border-radius:8px}
+button{padding:12px 18px;background:#0a66c2;color:white;border:none;border-radius:8px;cursor:pointer}
+ul{list-style:none;padding:0;text-align:left}
+li{background:#f0f4ff;padding:12px;margin:8px 0;border-radius:8px;display:flex;justify-content:space-between}
+.done{text-decoration:line-through;color:grey}
+.del{background:red;padding:5px 10px}
+.small{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>✅ My To-Do List</h1>
+<p class="small">Built by Daniel Bitoba</p>
+<input id="task" placeholder="Type your task here...">
+<button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+<p class="small">Click task to mark as done. Click X to delete.</p>
+<a href="https://danielbitoba-tech.github.io/My-CV/">⬅ Back to My CV</a>
+</div>
+
+<script>
+function addTask(){
+  let input = document.getElementById("task");
+  let text = input.value;
+  if(text === ""){ alert("Type something first!"); return; }
+
+  let li = document.createElement("li");
+  li.textContent = text;
+
+  li.onclick = function(){ li.classList.toggle("done"); }
+
+  let del = document.createElement("button");
+  del.textContent = "X";
+  del.className = "del";
+  del.onclick = function(e){ e.stopPropagation(); li.remove(); }
+
+  li.appendChild(del);
+  document.getElementById("list").appendChild(li);
+  input.value = "";
+}
+</script>
+</body>
